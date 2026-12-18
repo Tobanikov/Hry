@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vánoční nadílka</title>
-<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky. Před jízdou i po ní je obchod, kde za dárky kupuješ vylepšení, skiny a aury a zdarma si upravíš vlastního Santu. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
+<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky, a když tě chytí, přijde strašidelná scéna. Při každém skoku Santa utrousí vtipnou hlášku. Před jízdou i po ní je obchod, kde za dárky kupuješ vylepšení, skiny a aury a zdarma si upravíš vlastního Santu. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,10 @@ button:active{transform:translateY(3px);box-shadow:0 3px 0 #8c1325}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1.1}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);font:700 34px "Mountains of Christmas",cursive;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s}
+.quip{position:fixed;left:50%;bottom:60%;transform:translateX(-50%);background:#fff;color:#0b1733;font-weight:800;font-size:clamp(16px,2.6vw,22px);padding:8px 16px;border-radius:18px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 6px 18px #0006}
+.quip::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.quip.show{animation:quip 1.6s ease-out forwards}
+@keyframes quip{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 /* menu + shop */
 #menu{overflow:auto;touch-action:pan-y;align-items:start;padding:16px 12px}
 #menu .card{max-width:940px;text-align:left;padding:20px;margin:auto}
@@ -76,6 +80,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 <canvas id="c"></canvas>
 <div class="hud" id="hud" hidden><div>🎁 <b id="gifts">0</b></div><div>Skóre <b id="score">0</b></div></div>
 <div class="toast" id="toast"></div>
+<div class="quip" id="quip"></div>
 
 <div class="ov" id="menu">
   <div class="card">
@@ -211,7 +216,7 @@ function act(a){
   if(!running||S.dead)return;
   if(a==='L'&&S.lane>-1)S.lane--;
   if(a==='R'&&S.lane<1)S.lane++;
-  if(a==='U'&&S.py<=0.001){S.vy=7.4;S.duck=0;beep(520,0.08,'triangle')}
+  if(a==='U'&&S.py<=0.001){S.vy=7.4;S.duck=0;beep(520,0.08,'triangle');quip()}
   if(a==='D'){S.duck=0.65;if(S.py>0)S.vy=-12}
 }
 addEventListener('keydown',e=>{
@@ -243,9 +248,19 @@ function start(){
   newGame();running=true;$('menu').hidden=true;$('hud').hidden=false;jingle();
 }
 $('go').onclick=start;
+const QUIPS=['Hop a je to!','Ho ho HOP!','Sobi, pevně držet!','Létám líp než letadlo!','Wííííí!','Sněhuláku, promiň!',
+  'Moje kolena tohle nesnáší!','Pozor, Santa letí!','Kdo nehopsá, není Santa!','Výš než komín!','Ještě že jsem vynechal pátou vánočku!',
+  'Elfové, koukáte?','Olympijský skok na saních!','Bříško, drž!','Tohle si natočte!','Jingle bells, jingle HOP!','Cukroví zůstává v pytli!',
+  'Zloději, chytejte vzduch!','Paní Santová se nesmí dozvědět!','Na tohle mám řidičák?','Brzdy? Jaký brzdy?','Ještě jednou a dám si svařák!'];
+let lastQ=-1;
+function quip(){
+  let i;do i=Math.floor(Math.random()*QUIPS.length);while(i===lastQ);lastQ=i;
+  const q=$('quip');q.textContent=QUIPS[i];q.classList.remove('show');void q.offsetWidth;q.classList.add('show');
+}
 function toast(txt){const t=$('toast');t.textContent=txt;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1300)}
 function gameOver(){
-  S.dead=true;S.shake=0.5;beep(140,0.5,'sawtooth',0.12);
+  S.dead=true;S.shake=0.5;S.scare=0;$('quip').classList.remove('show');
+  if(S.caught)scream();else beep(140,0.5,'sawtooth',0.12);
   const sc=score();
   if(sc>best){best=sc;try{localStorage.setItem('nadilka-best',best)}catch(e){}}
   SAVE.wallet+=S.gifts;store();
@@ -257,13 +272,13 @@ function gameOver(){
     $('best').textContent=sc>=best?'Nový rekord!':`Rekord: ${best}`;
     $('result').hidden=false;$('howto').hidden=true;$('go').textContent='Znovu!';
     $('hud').hidden=true;renderShop();$('menu').hidden=false;$('go').focus();
-  },900);
+  },S.caught?2300:900);
 }
 const score=()=>Math.floor(S.dist/2)+S.gifts*25;
 
 // ---------- update ----------
 function update(dt){
-  if(S.dead){S.shake=Math.max(0,S.shake-dt);return}
+  if(S.dead){S.shake=Math.max(0,S.shake-dt);if(S.caught){S.scare+=dt;S.shake=Math.max(S.shake,S.scare>0.5&&S.scare<1.3?0.35:0)}return}
   S.t+=dt;S.shake=Math.max(0,S.shake-dt);
   S.speed=Math.min(36,15+S.dist/180);
   const dz=S.speed*dt;S.dist+=dz;
@@ -599,6 +614,59 @@ function render(t){
     ctx.globalAlpha=0.8;ctx.beginPath();ctx.arc(f.x*W,f.y*H,f.r,0,7);ctx.fill();
   }
   ctx.globalAlpha=1;
+  if(S.dead&&S.caught&&running)scare(t);
+}
+// ---------- jump scare when the thieves catch you ----------
+function scare(t){
+  const p=S.scare,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // darkness + red vignette, flickering
+  const flick=p<1.2&&!still&&Math.random()<0.18?0.35:0;
+  ctx.fillStyle=`rgba(0,0,0,${Math.min(0.82,p*1.6)-flick})`;ctx.fillRect(0,0,W,H);
+  const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.2,W/2,H/2,Math.max(W,H)*0.75);
+  v.addColorStop(0,'#0000');v.addColorStop(1,`rgba(160,0,10,${Math.min(0.8,p)})`);ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  // the face lunges at the screen
+  const f=Math.max(0,p-0.3),grow=Math.min(1,f/0.45),ease=1-Math.pow(1-grow,3);
+  if(f>0){
+    const R=Math.min(W,H)*(0.08+0.5*ease),cx=W/2+(still?0:Math.sin(t*40)*R*0.02),cy=H*0.5;
+    ctx.save();ctx.translate(cx,cy);
+    // gloved hands reaching in from the sides
+    ctx.fillStyle='#050507';
+    for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*R*1.25,R*0.7,R*0.32,R*0.42,s*0.5,0,7);ctx.fill();
+      for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(s*(R*1.05-i*R*0.02),R*(0.3-i*0.14),R*0.07,R*0.2,s*(0.9-i*0.2),0,7);ctx.fill()}}
+    // balaclava head
+    ctx.fillStyle='#0b0b10';ctx.beginPath();ctx.ellipse(0,0,R*0.9,R*1.05,0,0,7);ctx.fill();
+    ctx.strokeStyle='#1c1c26';ctx.lineWidth=R*0.04;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(0,R*0.1,R*0.9,R*(0.3+i*0.04),0,0.2,Math.PI-0.2);ctx.stroke()}
+    // glowing eyes
+    const glow=0.7+0.3*Math.sin(t*20);
+    ctx.shadowColor='#ff1a1a';ctx.shadowBlur=R*0.4;ctx.fillStyle=`rgba(255,40,30,${glow})`;
+    for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*R*0.12,-R*0.28);ctx.quadraticCurveTo(s*R*0.35,-R*0.42,s*R*0.55,-R*0.25);ctx.quadraticCurveTo(s*R*0.35,-R*0.15,s*R*0.12,-R*0.28);ctx.fill()}
+    ctx.fillStyle='#fff';for(const s of[-1,1]){ctx.beginPath();ctx.arc(s*R*0.33,-R*0.27,R*0.035,0,7);ctx.fill()}
+    ctx.shadowBlur=0;
+    // grinning mouth with jagged teeth
+    ctx.fillStyle='#2a0004';ctx.beginPath();ctx.moveTo(-R*0.5,R*0.25);ctx.quadraticCurveTo(0,R*(0.75+0.1*Math.sin(t*12)),R*0.5,R*0.25);ctx.quadraticCurveTo(0,R*0.45,-R*0.5,R*0.25);ctx.fill();
+    ctx.fillStyle='#e9e2cf';
+    for(let i=0;i<7;i++){const x0=-R*0.42+i*R*0.12;ctx.beginPath();ctx.moveTo(x0,R*0.31);ctx.lineTo(x0+R*0.12,R*0.31);ctx.lineTo(x0+R*0.06,R*0.43);ctx.fill()}
+    ctx.restore();
+  }
+  // text
+  if(p>0.75){
+    ctx.save();ctx.globalAlpha=Math.min(1,(p-0.75)*3);ctx.textAlign='center';
+    ctx.font=`900 ${Math.min(W*0.14,110)}px Nunito, sans-serif`;ctx.fillStyle='#ff2a2a';ctx.shadowColor='#000';ctx.shadowBlur=20;
+    const j=still?0:4;ctx.fillText('MÁME TĚ!',W/2+(Math.random()-0.5)*j,H*0.17+(Math.random()-0.5)*j);
+    ctx.restore();
+  }
+}
+function scream(){
+  if(!AC)return;try{
+    const now=AC.currentTime,n=AC.sampleRate*1.2,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+    const src=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;bp.type='bandpass';bp.Q.value=4;
+    bp.frequency.setValueAtTime(400,now+0.3);bp.frequency.exponentialRampToValueAtTime(2600,now+0.55);bp.frequency.exponentialRampToValueAtTime(700,now+1.5);
+    g.gain.setValueAtTime(0.0001,now);g.gain.setValueAtTime(0.0001,now+0.3);g.gain.exponentialRampToValueAtTime(0.35,now+0.4);g.gain.exponentialRampToValueAtTime(0.0001,now+1.5);
+    src.connect(bp).connect(g).connect(AC.destination);src.start(now);
+    const o=AC.createOscillator(),og=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70,now);o.frequency.exponentialRampToValueAtTime(38,now+1.8);
+    og.gain.setValueAtTime(0.12,now);og.gain.exponentialRampToValueAtTime(0.0001,now+1.9);o.connect(og).connect(AC.destination);o.start(now);o.stop(now+1.9);
+  }catch(e){}
 }
 
 // ---------- shop UI ----------
