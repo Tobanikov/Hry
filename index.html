@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
@@ -17,7 +17,7 @@ h1{margin:0;font:900 clamp(56px,13vw,120px)/0.9 Nunito,sans-serif;letter-spacing
 @keyframes shine{to{background-position:-250% 0}}
 header p{margin:10px 0 0;color:#a9afc4;font-size:17px}
 kbd{display:inline-block;min-width:26px;padding:0 7px;border-radius:7px;background:#ffffff18;border:1px solid #ffffff30;border-bottom-width:3px;font:800 14px/22px Nunito,sans-serif;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;width:100%;max-width:880px;perspective:1200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;width:100%;max-width:1240px;perspective:1200px}
 a.game{--rx:0deg;--ry:0deg;display:block;position:relative;height:380px;border-radius:28px;color:#fff;text-decoration:none;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 14px 40px #000b;opacity:0;animation:rise .7s cubic-bezier(.2,.9,.3,1.2) forwards}
 a.game:nth-child(2){animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}to{opacity:1;transform:none}}
@@ -54,7 +54,23 @@ a.game:hover .play{transform:scale(1.07)}
 .flake{position:absolute;top:-10px;color:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(400px) translateX(20px)}}
 
-footer{margin-top:28px;color:#6c7290;font-size:14px;text-align:center}
+/* 3 – Santa Fight */
+.sf{--glow:#ff2a2a;--btn:#e0262f;--btn2:#7a0d12;background:linear-gradient(#1a0204,#6e0a10 55%,#d8331f)}
+.sf h2{font:400 54px/1 Bangers,Impact,sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 22px #ff2a2a,0 4px 0 #7a0d12}
+.sun{position:absolute;left:50%;top:40px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#ffd9c4;box-shadow:0 0 70px #ff8a6a}
+.peaks{position:absolute;left:0;right:0;bottom:110px;height:90px;background:#2a0407;clip-path:polygon(0 100%,0 60%,12% 20%,25% 55%,40% 5%,55% 50%,70% 15%,85% 55%,100% 30%,100% 100%)}
+.duel{position:absolute;left:0;right:0;bottom:108px;height:170px}
+.duel svg{position:absolute;bottom:0;height:150px}
+.duel .s1{left:16%;animation:lunge 1.6s ease-in-out infinite}
+.duel .s2{right:16%;animation:lunge2 1.6s ease-in-out infinite}
+@keyframes lunge{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(26px)}}
+@keyframes lunge2{0%,65%,100%{transform:translateX(0) rotate(0)}72%{transform:translateX(16px) rotate(8deg)}}
+.slash{position:absolute;left:50%;bottom:190px;width:90px;height:6px;margin-left:-45px;background:#fff;border-radius:3px;opacity:0;box-shadow:0 0 16px #fff;animation:slash 1.6s infinite}
+@keyframes slash{0%,66%{opacity:0;transform:rotate(-30deg) scaleX(.2)}70%{opacity:1;transform:rotate(-30deg) scaleX(1)}80%,100%{opacity:0}}
+#launch.l3{background:radial-gradient(circle,#e0262f,#1a0204)}
+#launch.l3 .t{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:4px;color:#fff;text-shadow:0 0 30px #ff2a2a,0 6px 0 #7a0d12}
+a.game:nth-child(3){animation-delay:.3s}
+color:#6c7290;font-size:14px;text-align:center}
 
 /* launch transition */
 #launch{position:fixed;inset:0;z-index:10;pointer-events:none;display:grid;place-items:center;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
@@ -77,7 +93,7 @@ footer{margin-top:28px;color:#6c7290;font-size:14px;text-align:center}
 
 <header>
   <h1>HRY</h1>
-  <p>Klikni na hru, nebo zmáčkni <kbd>1</kbd> či <kbd>2</kbd></p>
+  <p>Klikni na hru, nebo zmáčkni <kbd>1</kbd>, <kbd>2</kbd> nebo <kbd>3</kbd></p>
 </header>
 
 <div class="grid">
@@ -106,6 +122,32 @@ footer{margin-top:28px;color:#6c7290;font-size:14px;text-align:center}
       <h2>Vánoční nadílka</h2>
       <span>Řiď Santovy saně, uhýbej překážkám a sbírej dárky.</span>
       <div class="play">Jedeme!</div>
+    </div>
+  </a>
+
+  <a class="game sf" href="3-santa-fight/index.html" data-n="3" data-t="SANTA FIGHT">
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div><div class="peaks"></div>
+      <div class="duel">
+        <svg class="s1" viewBox="0 0 90 150"><g fill="#07070b" stroke="#07070b" stroke-linecap="round">
+          <circle cx="44" cy="30" r="13"/><path d="M33 24q8-24 24-4l4 3q-26-22-38 2z"/><circle cx="22" cy="24" r="5" fill="#f4f4f4" stroke="none"/>
+          <path d="M40 44l2 50" stroke-width="26"/><path d="M40 52l22 6 18-10" stroke-width="10" fill="none"/>
+          <path d="M42 92l-14 28-4 26M44 92l18 26 2 28" stroke-width="12" fill="none"/>
+          <path d="M80 48l10-34" stroke="#f4f4f4" stroke-width="6"/><path d="M80 48l10-34" stroke="#e0262f" stroke-width="6" stroke-dasharray="6 6"/>
+          <path d="M38 46q-12 6-24 0" stroke="#e0262f" stroke-width="6" fill="none"/></g></svg>
+        <svg class="s2" viewBox="0 0 90 150"><g fill="#07070b" stroke="#07070b" stroke-linecap="round">
+          <circle cx="46" cy="30" r="14"/><path d="M40 18q-14-20 6-26M52 18q14-20-6-26" stroke-width="5" fill="none"/>
+          <path d="M48 46l-2 48" stroke-width="26"/><path d="M48 54l-24 4-16-14" stroke-width="10" fill="none"/>
+          <path d="M46 92l-16 28-2 26M48 92l14 26 4 28" stroke-width="12" fill="none"/>
+          <ellipse cx="40" cy="28" rx="4" ry="2.4" fill="#ff2a1a" stroke="none"/></g></svg>
+      </div>
+      <div class="slash"></div>
+    </div>
+    <div class="num">3</div>
+    <div class="info">
+      <h2>Santa Fight</h2>
+      <span>Stínová bojovka – Santa s cukrovou holí proti zlodějům, sněhulákům a Krampusovi.</span>
+      <div class="play">Do boje!</div>
     </div>
   </a>
 </div>
