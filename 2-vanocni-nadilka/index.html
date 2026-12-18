@@ -814,15 +814,18 @@ function drawPreview(t){
   santaFront(pg,w/2,h*0.93,Math.min(w*0.7,h*0.66),t);
 }
 
+function showErr(err){const t=$('toast');t.style.font='700 15px Nunito,sans-serif';t.style.color='#ff8a8a';t.style.whiteSpace='normal';t.textContent='Chyba hry: '+(err&&err.message);t.style.opacity=1}
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+  // the page can load inside a frame that has no size yet: re-measure until it does
+  if(W!==innerWidth||H!==innerHeight||!cv.width)resize();
   // one drawing error must not freeze the whole game
-  try{if(!$('menu').hidden)drawPreview(now/1000)}catch(err){console.error(err);ctx=cv.getContext('2d')}
+  try{if(!$('menu').hidden)drawPreview(now/1000)}catch(err){console.error(err);ctx=cv.getContext('2d');showErr(err)}
   try{
     if(running)update(dt);
     else if(!S.dead){S.dist+=8*dt;for(const s of S.side){s.z-=8*dt}S.side=S.side.filter(s=>s.z>0.8);if(S.side.length<10)addSide(FAR)}
     render(now/1000);
-  }catch(err){console.error(err);ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0)}
+  }catch(err){console.error(err);ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);showErr(err)}
   requestAnimationFrame(loop);
 }
 newGame();renderShop();requestAnimationFrame(loop);
