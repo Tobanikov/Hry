@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vánoční nadílka</title>
-<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
+<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky. Před jízdou i po ní je obchod, kde za dárky kupuješ vylepšení, skiny a aury a zdarma si upravíš vlastního Santu. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,48 @@ button:active{transform:translateY(3px);box-shadow:0 3px 0 #8c1325}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1.1}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);font:700 34px "Mountains of Christmas",cursive;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s}
+/* menu + shop */
+#menu{overflow:auto;touch-action:pan-y;align-items:start;padding:16px 12px}
+#menu .card{max-width:940px;text-align:left;padding:20px;margin:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+.top h1,.top h2{margin:0}
+.wallet{font-weight:800;font-size:20px;background:#0b1733;border:2px solid var(--gold);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.wallet b{color:var(--gold)}
+.result{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin:-4px 0 14px}
+.result .big{font-size:40px}
+.result span{color:#cfd9f5}
+.result .earn{color:var(--gold);font-weight:800}
+.howto{margin:-4px 0 14px;color:#cfd9f5;font-size:15px}
+.howto b{color:var(--gold)}
+.shop{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px}
+@media(max-width:640px){.shop{grid-template-columns:minmax(0,1fr)}#pv{height:190px}}
+.pvbox{background:radial-gradient(circle at 50% 35%,#2a4a86,#0b1733);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px;gap:8px}
+#pv{width:100%;height:280px}
+.pvbox button{margin:0;width:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font-size:15px;padding:8px 14px;min-height:44px;margin:0;background:#0b1733;box-shadow:none;border:2px solid #ffffff25}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0b1733;border-color:var(--gold)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;max-height:min(46vh,420px);overflow:auto;padding:2px}
+.it{background:#0b1733;border:2px solid #ffffff20;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.it.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffc94a55 inset}
+.it h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.it p{margin:0;font-size:13px;color:#b8c4e6}
+.it .sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #fff6}
+.it button{font-size:15px;padding:6px 12px;min-height:40px;margin:4px 0 0;box-shadow:0 4px 0 #8c1325}
+.it button.own{background:#2d9a62;box-shadow:0 4px 0 #1f6b45}
+.it button:disabled{background:#3a4566;box-shadow:none;cursor:default;color:#c3cbe3}
+.pips{display:flex;gap:4px}.pips i{width:16px;height:6px;border-radius:3px;background:#ffffff25}.pips i.f{background:var(--gold)}
+.cust{display:grid;gap:12px;max-height:min(46vh,420px);overflow:auto;padding:2px}
+.row{display:grid;gap:6px}
+.row>span{font-weight:800;font-size:14px;color:#cfd9f5}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{margin:0;min-height:40px;padding:6px 12px;font-size:14px;background:#0b1733;box-shadow:none;border:2px solid #ffffff25}
+.opts button.c{width:40px;padding:0;border-radius:50%}
+.opts button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.bottom{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:14px}
+.bottom a{color:var(--gold)}
+.keys{margin:0}
 </style>
 </head>
 <body>
@@ -35,36 +77,39 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="hud" id="hud" hidden><div>🎁 <b id="gifts">0</b></div><div>Skóre <b id="score">0</b></div></div>
 <div class="toast" id="toast"></div>
 
-<div class="ov" id="start">
+<div class="ov" id="menu">
   <div class="card">
-    <h1>Vánoční nadílka</h1>
-    <p>Rozvez dárky! Řiď Santovy saně, uhýbej překážkám a sbírej co nejvíc dárků.</p>
-    <div class="keys">
-      <span>← →</span><span>změna pruhu</span>
-      <span>↑ / mezera</span><span>skok přes sněhuláka</span>
-      <span>↓</span><span>přikrčit se pod řetězem</span>
-      <span>Mobil</span><span>přejeď prstem stejným směrem</span>
+    <div class="top">
+      <h1 id="mTitle">Vánoční nadílka</h1>
+      <div class="wallet">V pytli: <b id="wallet">0</b> 🎁</div>
     </div>
-    <p>Stromkům se musíš vyhnout. <b>Pozor na zloděje!</b> Když zakopneš o sněhuláka nebo řetěz, doženou tě a kradou dárky. Zakopneš znovu, dokud jsou blízko, a chytí tě.</p>
-    <button id="go">Jedeme!</button>
-    <p><a href="../" style="color:#ffc94a">← Zpět do menu</a></p>
-  </div>
-</div>
-
-<div class="ov" id="over" hidden>
-  <div class="card">
-    <h2 id="overTitle">Bum! Saně v závěji</h2>
-    <div class="big" id="final">0</div>
-    <p id="detail"></p>
-    <p id="best"></p>
-    <button id="again">Znovu</button>
-    <p><a href="../" style="color:#ffc94a">← Zpět do menu</a></p>
+    <div class="result" id="result" hidden>
+      <div class="big" id="final">0</div>
+      <span id="detail"></span>
+      <span class="earn" id="earn"></span>
+      <span id="best"></span>
+    </div>
+    <p class="howto" id="howto"><b>← →</b> pruhy · <b>↑ / mezera</b> skok přes sněhuláka · <b>↓</b> pod řetězem · na mobilu přejeď prstem. Stromkům se vyhni. Když zakopneš, zloději tě doženou a kradou dárky; zakopneš znovu, dokud jsou blízko, a chytí tě. Sebrané dárky utratíš tady v obchodě.</p>
+    <div class="shop">
+      <div class="pvbox">
+        <canvas id="pv"></canvas>
+        <button id="go">Jedeme!</button>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="panel"></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <a href="../">← Zpět do menu her</a>
+      <span style="color:#8fa0c8;font-size:13px">Enter = jet</span>
+    </div>
   </div>
 </div>
 
 <script>
 {
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let W,H,F,HOR,DPR;
 const CAMH=2.3,PZ=4,LANE=1.35,FAR=80;
@@ -83,8 +128,55 @@ function P(x,y,z){const k=F/z;return [W/2+x*k,HOR+(CAMH-y)*k,k]}
 // ---------- state ----------
 let best=0;try{best=+localStorage.getItem('nadilka-best')||0}catch(e){}
 let S=null,running=false,last=0;
+
+// ---------- shop data & save ----------
+const UPG=[
+  {id:'magnet',name:'Magnet na dárky',desc:'Přitahuje dárky ze sousedních pruhů. Každá úroveň zvětší dosah.',cost:[60,160,380]},
+  {id:'shield',name:'Štít',desc:'Štít vydrží náraz – i do stromku. Každá úroveň = jeden náraz navíc za jízdu.',cost:[150,450]},
+  {id:'escape',name:'Rychlé saně',desc:'Zloději tě po zakopnutí rychleji ztratí.',cost:[80,220,500]},
+  {id:'bonus',name:'Plný pytel',desc:'Každý sebraný dárek má hodnotu o 1 víc.',cost:[120,350,800]},
+];
+const SKINS=[
+  {id:'classic',name:'Klasik',cost:0,suit:'#c41e3a',trim:'#ffffff',sleigh:'#d7263d',run:'#ffc94a'},
+  {id:'custom',name:'Vlastní',cost:0,desc:'Barva obleku z tvého Santy.',sleigh:'#d7263d',run:'#ffc94a',trim:'#ffffff'},
+  {id:'elf',name:'Elf',cost:150,suit:'#2d9a62',trim:'#ffc94a',sleigh:'#1f6b45',run:'#ffc94a'},
+  {id:'ice',name:'Ledový král',cost:300,suit:'#5ad1ff',trim:'#ffffff',sleigh:'#2f80ed',run:'#dff6ff'},
+  {id:'ginger',name:'Perníček',cost:500,suit:'#a0612f',trim:'#ffffff',sleigh:'#7a4a2a',run:'#ff5a6e'},
+  {id:'gold',name:'Zlatý Santa',cost:800,suit:'#e0a92e',trim:'#fff6d8',sleigh:'#b8860b',run:'#fff6d8'},
+  {id:'shadow',name:'Noční stín',cost:1000,suit:'#2a2a34',trim:'#d7263d',sleigh:'#15151b',run:'#d7263d'},
+  {id:'disco',name:'Disco Santa',cost:1600,rainbow:true,trim:'#ffffff',sleigh:'#6b2bd9',run:'#ffffff'},
+];
+const AURAS=[
+  {id:'none',name:'Žádná',cost:0,c:[]},
+  {id:'sparkle',name:'Zlaté jiskry',cost:200,c:['#ffc94a','#fff3c4']},
+  {id:'frost',name:'Mrazivá',cost:350,c:['#bfefff','#ffffff','#5ad1ff']},
+  {id:'fire',name:'Ohnivá',cost:600,c:['#ff7a1a','#ffd23f','#ff3b3b']},
+  {id:'aurora',name:'Polární záře',cost:900,c:['#2fe3a7','#4fb6ff','#b06bff']},
+  {id:'rainbow',name:'Duhová',cost:1400,rainbow:true,c:[]},
+];
+const LOOKOPT={
+  suit:['#c41e3a','#1f6b45','#2f80ed','#6b2bd9','#e0569b','#ff8a1f','#2a2a34','#f5f5f5'],
+  skin:['#ffe0c7','#f2c9a0','#e0ac7e','#c68a5a','#8d5a3a','#5c3a24'],
+  hair:['#ffffff','#c9c9c9','#f2d16b','#c8692c','#6b4423','#1c1c1c','#ff8fc8'],
+  hat:[['cap','Čepice'],['beanie','Kulich'],['top','Cylindr'],['crown','Koruna'],['none','Bez']],
+  beard:[['long','Dlouhé'],['short','Krátké'],['none','Bez']],
+  glasses:[[0,'Bez brýlí'],[1,'Brýle'],[2,'Sluneční']],
+};
+const DEF={wallet:0,upg:{},skins:['classic','custom'],auras:['none'],skin:'classic',aura:'none',
+  look:{suit:'#c41e3a',skin:'#f2c9a0',hair:'#ffffff',belly:1,hat:'cap',beard:'long',glasses:0}};
+let SAVE;
+try{SAVE=JSON.parse(localStorage.getItem('nadilka-save'))}catch(e){}
+SAVE=Object.assign(structuredClone(DEF),SAVE||{});SAVE.look=Object.assign({},DEF.look,SAVE.look);
+function store(){try{localStorage.setItem('nadilka-save',JSON.stringify(SAVE))}catch(e){}}
+const lvl=id=>SAVE.upg[id]|0;
+const skinOf=()=>SKINS.find(s=>s.id===SAVE.skin)||SKINS[0];
+const auraOf=()=>AURAS.find(a=>a.id===SAVE.aura)||AURAS[0];
+const rainbow=(t,o=0)=>`hsl(${(t*120+o)%360} 85% 55%)`;
+function suitColor(t){const s=skinOf();return s.rainbow?rainbow(t):s.id==='custom'?SAVE.look.suit:s.suit}
+function auraColor(t,i){const a=auraOf();return a.rainbow?rainbow(t,i*50):a.c[i%a.c.length]}
+
 function newGame(){
-  S={t:0,dist:0,speed:15,lane:0,px:0,py:0,vy:0,duck:0,gifts:0,objs:[],side:[],next:25,sideNext:0,dead:false,shake:0,bump:0,milestone:500,parts:[],chase:0.6,stealT:1.6,caught:false};
+  S={t:0,dist:0,speed:15,lane:0,px:0,py:0,vy:0,duck:0,gifts:0,objs:[],side:[],next:25,sideNext:0,dead:false,shake:0,bump:0,milestone:500,parts:[],chase:0.6,stealT:1.6,caught:false,shield:lvl('shield'),auraT:0};
   for(let z=6;z<FAR;z+=7)addSide(z);
 }
 const flakes=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.6,s:Math.random()*0.4+0.2,w:Math.random()*6}));
@@ -110,7 +202,7 @@ function spawn(z){
   const free=lanes[nObs];
   if(Math.random()<0.8){
     const arc=Math.random()<0.25;
-    for(let j=0;j<5;j++)S.objs.push({t:'gift',lane:arc?lanes[0]:free,z:z+(arc?-3+j*1.5:2+j*2.2),y:arc?0.5+Math.sin(j/4*Math.PI)*1.3:0.45,c:j%3});
+    for(let j=0;j<5;j++)S.objs.push({t:'gift',x:(arc?lanes[0]:free)*LANE,lane:arc?lanes[0]:free,z:z+(arc?-3+j*1.5:2+j*2.2),y:arc?0.5+Math.sin(j/4*Math.PI)*1.3:0.45,c:j%3});
   }
 }
 
@@ -124,8 +216,8 @@ function act(a){
 }
 addEventListener('keydown',e=>{
   const m={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D'}[e.code];
-  if(m){e.preventDefault();act(m)}
-  if((e.code==='Enter'||e.code==='Space')&&!running){e.preventDefault();start()}
+  if(m&&running){e.preventDefault();act(m)}
+  if(e.code==='Enter'&&!running&&!$('menu').hidden&&!/^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName)){e.preventDefault();start()}
 });
 let tx=0,ty=0,tt=0;
 cv.addEventListener('touchstart',e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;tt=1},{passive:true});
@@ -148,20 +240,23 @@ function jingle(){[784,784,784,0,784,784,784,0,784,988,659,698,784].forEach((f,i
 // ---------- flow ----------
 function start(){
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
-  newGame();running=true;$('start').hidden=true;$('over').hidden=true;$('hud').hidden=false;jingle();
+  newGame();running=true;$('menu').hidden=true;$('hud').hidden=false;jingle();
 }
-$('go').onclick=start;$('again').onclick=start;
+$('go').onclick=start;
 function toast(txt){const t=$('toast');t.textContent=txt;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1300)}
 function gameOver(){
   S.dead=true;S.shake=0.5;beep(140,0.5,'sawtooth',0.12);
   const sc=score();
   if(sc>best){best=sc;try{localStorage.setItem('nadilka-best',best)}catch(e){}}
+  SAVE.wallet+=S.gifts;store();
   setTimeout(()=>{
     running=false;$('final').textContent=sc;
-    $('overTitle').textContent=S.caught?'Zloději tě chytili!':'Bum! Saně v závěji';
-    $('detail').textContent=`Dárky: ${S.gifts} · Ujeto: ${Math.floor(S.dist)} m`;
+    $('mTitle').textContent=S.caught?'Zloději tě chytili!':'Bum! Saně v závěji';
+    $('detail').textContent=`Ujeto ${Math.floor(S.dist)} m`;
+    $('earn').textContent=`+${S.gifts} 🎁 do pytle`;
     $('best').textContent=sc>=best?'Nový rekord!':`Rekord: ${best}`;
-    $('over').hidden=false;$('again').focus();
+    $('result').hidden=false;$('howto').hidden=true;$('go').textContent='Znovu!';
+    $('hud').hidden=true;renderShop();$('menu').hidden=false;$('go').focus();
   },900);
 }
 const score=()=>Math.floor(S.dist/2)+S.gifts*25;
@@ -179,26 +274,34 @@ function update(dt){
   S.sideNext-=dz;if(S.sideNext<=0){addSide(FAR);S.sideNext=4+Math.random()*5}
   for(const s of S.side)s.z-=dz;S.side=S.side.filter(s=>s.z>0.8);
   const top=S.py+(S.duck>0?0.6:1.25);
+  const mag=lvl('magnet'),reach=mag?LANE*(0.6+mag*0.55):0;
   for(const o of S.objs){
     o.z-=dz;
+    if(o.t==='gift'&&!o.hit&&mag&&o.z>PZ-0.3&&o.z<PZ+9&&Math.abs(o.x-S.px)<reach){
+      const f=Math.min(1,dt*7);o.x+=(S.px-o.x)*f;o.y+=(S.py+0.5-o.y)*f;
+    }
     if(o.hit||Math.abs(o.z-PZ)>0.55)continue;
-    if(Math.abs(o.lane*LANE-S.px)>LANE*0.55)continue;
     if(o.t==='gift'){
-      if(Math.abs(o.y-(S.py+0.5))<0.9){o.hit=1;S.gifts++;beep(880+o.c*120,0.12,'triangle');burst(o)}
+      if(Math.abs(o.x-S.px)<LANE*0.55&&Math.abs(o.y-(S.py+0.5))<0.9){o.hit=1;S.gifts+=1+lvl('bonus');beep(880+o.c*120,0.12,'triangle');burst(o)}
       continue;
     }
+    if(Math.abs(o.lane*LANE-S.px)>LANE*0.55)continue;
     const [lo,hi]={tree:[0,3],snowman:[0,0.95],garland:[0.72,2]}[o.t];
     if(S.py<hi&&top>lo){
       o.hit=1;
+      if(S.shield>0){S.shield--;S.shake=0.2;toast('Štít tě zachránil!');beep(1200,0.2,'sine',0.08);burst({x:S.px,y:S.py+0.6,z:PZ});o.gone=1;continue}
       if(o.t==='tree'){gameOver();return}
       if(S.chase>0.3){S.caught=true;S.chase=1;gameOver();return}
       stumble();
     }
   }
+  // aura trail
+  if(auraOf().id!=='none'){S.auraT-=dt;if(S.auraT<=0){S.auraT=0.03;
+    S.parts.push({x:S.px+(Math.random()-0.5)*1.1,y:S.py+Math.random()*1.3,z:PZ-0.1,vx:(Math.random()-0.5)*0.6,vy:Math.random()*0.8,t:0.7,c:auraColor(S.t,Math.floor(Math.random()*3)),back:1,sz:0.07+Math.random()*0.06})}}
   // thieves: catch up after a stumble, steal while close, then fall back
-  S.chase=Math.max(0,S.chase-dt*0.11);
+  S.chase=Math.max(0,S.chase-dt*0.11*(1+0.4*lvl('escape')));
   if(S.chase>0.6){S.stealT-=dt;if(S.stealT<=0){S.stealT=1.6;steal(1)}}
-  S.objs=S.objs.filter(o=>o.z>0.9&&!(o.t==='gift'&&o.hit));
+  S.objs=S.objs.filter(o=>o.z>0.9&&!o.gone&&!(o.t==='gift'&&o.hit));
   for(const p of S.parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=6*dt;p.z-=p.back?dt*4:dz*0.6}
   S.parts=S.parts.filter(p=>p.t>0);
   const sc=score();
@@ -215,7 +318,7 @@ function steal(n){
   S.gifts-=k;beep(330,0.12,'square',0.05);
   for(let i=0;i<k*3;i++)S.parts.push({x:S.px,y:S.py+0.9,z:PZ,vx:(Math.random()-0.5)*4,vy:Math.random()*2+1,t:0.6,c:['#d7263d','#2f80ed','#2d9a62'][i%3],back:1});
 }
-function burst(o){for(let i=0;i<10;i++)S.parts.push({x:o.lane*LANE,y:o.y,z:o.z,vx:(Math.random()-0.5)*3,vy:Math.random()*3+1,t:0.6,c:['#ffc94a','#fff','#ff5a6e'][i%3]})}
+function burst(o){for(let i=0;i<10;i++)S.parts.push({x:o.x??o.lane*LANE,y:o.y,z:o.z,vx:(Math.random()-0.5)*3,vy:Math.random()*3+1,t:0.6,c:['#ffc94a','#fff','#ff5a6e'][i%3]})}
 
 // ---------- drawing ----------
 function sky(t){
@@ -339,27 +442,101 @@ function sleigh(t){
   for(const s of[-1,1]){const [rx,ry,rk]=P(S.px+s*0.32,S.py+Math.abs(Math.sin(t*8+s))*0.05,PZ+1.6);reindeer(rx,ry,rk,t,s)}
   const [ax,ay]=P(S.px,S.py+0.45,PZ+1.4);
   ctx.strokeStyle='#ffc94a';ctx.lineWidth=0.025*k;ctx.beginPath();ctx.moveTo(x-0.4*k,y-0.5*k);ctx.lineTo(ax-0.12*k,ay);ctx.moveTo(x+0.4*k,y-0.5*k);ctx.lineTo(ax+0.12*k,ay);ctx.stroke();
-  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+  // aura glow
+  if(auraOf().id!=='none'){
+    const gr=ctx.createRadialGradient(x,y-0.7*k,0,x,y-0.7*k,1.1*k);gr.addColorStop(0,auraColor(t,0)+'');gr.addColorStop(1,'#0000');
+    ctx.save();ctx.globalAlpha=0.35+0.15*Math.sin(t*5);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y-0.7*k,1.1*k,0,7);ctx.fill();ctx.restore();
+  }
+  const sk=skinOf();
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(k,k);
   // runners
-  ctx.strokeStyle='#ffc94a';ctx.lineWidth=0.07*k;ctx.lineCap='round';
-  for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*0.55*k,-0.05*k);ctx.lineTo(s*0.55*k,-0.02*k);ctx.stroke();ctx.beginPath();ctx.moveTo(s*0.55*k,-0.02*k);ctx.lineTo(s*0.5*k,-0.25*k);ctx.stroke()}
+  ctx.strokeStyle=sk.run;ctx.lineWidth=0.07;ctx.lineCap='round';
+  for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*0.55,-0.02);ctx.lineTo(s*0.5,-0.25);ctx.stroke()}
   // sack
-  ctx.fillStyle='#8a5a33';ctx.beginPath();ctx.ellipse(0.28*k,-0.82*k,0.26*k,0.3*k,0.3,0,7);ctx.fill();
-  ctx.fillStyle='#d7263d';ctx.fillRect(0.2*k,-1.12*k,0.16*k,0.16*k);ctx.fillStyle='#2f80ed';ctx.fillRect(0.34*k,-1.06*k,0.14*k,0.14*k);
-  // santa (back view)
-  const sh=duck?0.35:0;
-  ctx.fillStyle='#c41e3a';ctx.beginPath();ctx.ellipse(-0.12*k,(-0.82+sh)*k,0.3*k,0.32*k,0,0,7);ctx.fill();
-  ctx.fillStyle='#fff';ctx.fillRect(-0.42*k,(-0.62+sh)*k,0.6*k,0.08*k);
-  ctx.fillStyle='#f2c9a0';ctx.beginPath();ctx.arc(-0.12*k,(-1.12+sh)*k,0.15*k,0,7);ctx.fill();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-0.12*k,(-1.06+sh)*k,0.16*k,0,Math.PI);ctx.fill();
-  ctx.fillStyle='#c41e3a';ctx.beginPath();ctx.moveTo(-0.3*k,(-1.18+sh)*k);ctx.lineTo(0.06*k,(-1.18+sh)*k);ctx.lineTo(0.12*k,(-1.48+sh)*k);ctx.fill();
-  ctx.fillStyle='#fff';ctx.fillRect(-0.31*k,(-1.22+sh)*k,0.38*k,0.07*k);ctx.beginPath();ctx.arc(0.12*k,(-1.48+sh)*k,0.06*k,0,7);ctx.fill();
+  ctx.fillStyle='#8a5a33';ctx.beginPath();ctx.ellipse(0.3,-0.82,0.26,0.3,0.3,0,7);ctx.fill();
+  ctx.fillStyle='#d7263d';ctx.fillRect(0.22,-1.12,0.16,0.16);ctx.fillStyle='#2f80ed';ctx.fillRect(0.36,-1.06,0.14,0.14);
+  santaBack(duck?0.35:0,t);
   // sleigh body
-  const g=ctx.createLinearGradient(0,-0.65*k,0,-0.1*k);g.addColorStop(0,'#e8344b');g.addColorStop(1,'#a3152a');
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-0.62*k,-0.62*k);ctx.lineTo(0.62*k,-0.62*k);ctx.quadraticCurveTo(0.66*k,-0.12*k,0.5*k,-0.1*k);ctx.lineTo(-0.5*k,-0.1*k);ctx.quadraticCurveTo(-0.66*k,-0.12*k,-0.62*k,-0.62*k);ctx.fill();
-  ctx.strokeStyle='#ffc94a';ctx.lineWidth=0.04*k;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-0.45*k,-0.4*k);ctx.bezierCurveTo(-0.2*k,-0.55*k,0.2*k,-0.25*k,0.45*k,-0.4*k);ctx.stroke();
+  ctx.fillStyle=sk.sleigh;ctx.beginPath();ctx.moveTo(-0.62,-0.62);ctx.lineTo(0.62,-0.62);ctx.quadraticCurveTo(0.66,-0.12,0.5,-0.1);ctx.lineTo(-0.5,-0.1);ctx.quadraticCurveTo(-0.66,-0.12,-0.62,-0.62);ctx.fill();
+  const g=ctx.createLinearGradient(0,-0.65,0,-0.1);g.addColorStop(0,'#ffffff30');g.addColorStop(1,'#00000055');ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle=sk.run;ctx.lineWidth=0.04;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-0.45,-0.4);ctx.bezierCurveTo(-0.2,-0.55,0.2,-0.25,0.45,-0.4);ctx.stroke();
+  // shield bubble
+  if(S.shield>0){ctx.strokeStyle='#9be7ff';ctx.globalAlpha=0.5+0.2*Math.sin(t*6);ctx.lineWidth=0.04;ctx.beginPath();ctx.ellipse(0,-0.75,0.85,0.95,0,0,7);ctx.stroke();ctx.globalAlpha=1}
   ctx.restore();
+}
+// Santa seen from behind, drawn in sleigh units (ctx already scaled)
+function santaBack(sh,t){
+  const L=SAVE.look,sk=skinOf(),suit=suitColor(t),trim=sk.trim,cx=-0.12,b=L.belly;
+  ctx.fillStyle=suit;ctx.beginPath();ctx.ellipse(cx,-0.82+sh,0.3*b,0.32,0,0,7);ctx.fill();
+  ctx.fillStyle=trim;ctx.fillRect(cx-0.3*b,-0.62+sh,0.6*b,0.08);
+  const hy=-1.12+sh;
+  // beard peeking out on both sides
+  if(L.beard!=='none'){const r=L.beard==='long'?0.11:0.07;ctx.fillStyle=L.hair;for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(cx+s*0.14,hy+0.1,r,r*1.4,0,0,7);ctx.fill()}}
+  ctx.fillStyle=L.skin;for(const s of[-1,1]){ctx.beginPath();ctx.arc(cx+s*0.15,hy,0.04,0,7);ctx.fill()}
+  ctx.fillStyle=L.hair;ctx.beginPath();ctx.arc(cx,hy,0.15,0,7);ctx.fill();
+  hat(cx,hy,0.15,L.hat,suit,trim,false);
+}
+// hats, shared by back and front view; r = head radius
+function hat(cx,hy,r,type,suit,trim,front){
+  const u=r/0.15;
+  if(type==='cap'){
+    ctx.fillStyle=suit;ctx.beginPath();ctx.moveTo(cx-0.18*u,hy-0.06*u);ctx.lineTo(cx+0.18*u,hy-0.06*u);ctx.quadraticCurveTo(cx+0.2*u,hy-0.3*u,cx+0.26*u,hy-0.38*u);ctx.quadraticCurveTo(cx+0.02*u,hy-0.34*u,cx-0.18*u,hy-0.06*u);ctx.fill();
+    ctx.fillStyle=trim;ctx.fillRect(cx-0.19*u,hy-0.1*u,0.38*u,0.07*u);ctx.beginPath();ctx.arc(cx+0.26*u,hy-0.38*u,0.06*u,0,7);ctx.fill();
+  }else if(type==='beanie'){
+    ctx.fillStyle=suit;ctx.beginPath();ctx.arc(cx,hy-0.04*u,0.16*u,Math.PI,0);ctx.fill();
+    ctx.fillStyle=trim;ctx.fillRect(cx-0.17*u,hy-0.06*u,0.34*u,0.06*u);ctx.beginPath();ctx.arc(cx,hy-0.22*u,0.05*u,0,7);ctx.fill();
+  }else if(type==='top'){
+    ctx.fillStyle='#16161c';ctx.fillRect(cx-0.2*u,hy-0.1*u,0.4*u,0.05*u);ctx.fillRect(cx-0.12*u,hy-0.4*u,0.24*u,0.32*u);
+    ctx.fillStyle=suit;ctx.fillRect(cx-0.12*u,hy-0.16*u,0.24*u,0.05*u);
+  }else if(type==='crown'){
+    ctx.fillStyle='#ffc94a';ctx.beginPath();ctx.moveTo(cx-0.15*u,hy-0.08*u);ctx.lineTo(cx-0.15*u,hy-0.26*u);ctx.lineTo(cx-0.075*u,hy-0.16*u);ctx.lineTo(cx,hy-0.3*u);ctx.lineTo(cx+0.075*u,hy-0.16*u);ctx.lineTo(cx+0.15*u,hy-0.26*u);ctx.lineTo(cx+0.15*u,hy-0.08*u);ctx.fill();
+    ctx.fillStyle='#d7263d';ctx.beginPath();ctx.arc(cx,hy-0.13*u,0.025*u,0,7);ctx.fill();
+  }
+}
+// Santa from the front for the shop preview
+function santaFront(g,cx,cy,s,t){
+  const prev=ctx;ctx=g;
+  const L=SAVE.look,sk=skinOf(),suit=suitColor(t),trim=sk.trim,b=L.belly;
+  g.save();g.translate(cx,cy);g.scale(s,s);
+  const bob=Math.sin(t*3)*0.01;g.translate(0,bob);
+  // aura
+  if(auraOf().id!=='none'){
+    const gr=g.createRadialGradient(0,-0.55,0,0,-0.55,0.75);gr.addColorStop(0,auraColor(t,0));gr.addColorStop(1,'#0000');
+    g.globalAlpha=0.45+0.15*Math.sin(t*4);g.fillStyle=gr;g.beginPath();g.arc(0,-0.55,0.75,0,7);g.fill();g.globalAlpha=1;
+    for(let i=0;i<8;i++){const a=t*1.5+i*0.785,r=0.5+0.06*Math.sin(t*3+i);g.fillStyle=auraColor(t,i);g.beginPath();g.arc(Math.cos(a)*r*0.8,-0.55+Math.sin(a)*r,0.025,0,7);g.fill()}
+  }
+  // boots & legs
+  g.fillStyle=suit;g.fillRect(-0.16,-0.22,0.12,0.18);g.fillRect(0.04,-0.22,0.12,0.18);
+  g.fillStyle='#1c1c1c';g.beginPath();g.ellipse(-0.11,-0.03,0.1,0.05,0,0,7);g.ellipse(0.11,-0.03,0.1,0.05,0,0,7);g.fill();
+  // arms
+  g.fillStyle=suit;for(const d of[-1,1]){g.beginPath();g.ellipse(d*(0.24*b+0.06),-0.48,0.07,0.17,d*-0.3,0,7);g.fill()}
+  g.fillStyle='#1c1c1c';for(const d of[-1,1]){g.beginPath();g.arc(d*(0.24*b+0.1),-0.33,0.05,0,7);g.fill()}
+  // body
+  g.fillStyle=suit;g.beginPath();g.ellipse(0,-0.45,0.26*b,0.27,0,0,7);g.fill();
+  g.fillStyle=trim;g.fillRect(-0.03,-0.7,0.06,0.48);g.fillRect(-0.26*b+0.03,-0.24,0.52*b-0.06,0.05);
+  g.fillStyle='#1c1c1c';g.fillRect(-0.26*b,-0.43,0.52*b,0.07);
+  g.fillStyle='#ffc94a';g.fillRect(-0.05,-0.445,0.1,0.1);g.fillStyle='#1c1c1c';g.fillRect(-0.025,-0.42,0.05,0.05);
+  // head
+  const hy=-0.86;
+  g.fillStyle=L.skin;g.beginPath();g.arc(0,hy,0.15,0,7);g.fill();
+  g.beginPath();g.arc(-0.15,hy,0.035,0,7);g.arc(0.15,hy,0.035,0,7);g.fill();
+  if(L.hat==='none'){g.fillStyle=L.hair;g.beginPath();g.arc(0,hy-0.02,0.155,Math.PI*1.05,Math.PI*1.95);g.fill()}
+  else{g.fillStyle=L.hair;for(const d of[-1,1]){g.beginPath();g.ellipse(d*0.14,hy-0.04,0.04,0.06,0,0,7);g.fill()}}
+  if(L.beard!=='none'){g.fillStyle=L.hair;g.beginPath();
+    if(L.beard==='long'){g.moveTo(-0.15,hy);g.quadraticCurveTo(-0.17,hy+0.3,0,hy+0.34);g.quadraticCurveTo(0.17,hy+0.3,0.15,hy)}
+    else{g.moveTo(-0.15,hy);g.quadraticCurveTo(-0.13,hy+0.17,0,hy+0.18);g.quadraticCurveTo(0.13,hy+0.17,0.15,hy)}
+    g.quadraticCurveTo(0,hy+0.1,-0.15,hy);g.fill()}
+  // face
+  g.fillStyle='#ff9a8a';g.beginPath();g.arc(-0.08,hy+0.02,0.03,0,7);g.arc(0.08,hy+0.02,0.03,0,7);g.fill();
+  g.fillStyle='#1c1c1c';const bl=(t%3.2)<0.12?0.004:0.018;g.beginPath();g.ellipse(-0.05,hy-0.03,0.016,bl,0,0,7);g.ellipse(0.05,hy-0.03,0.016,bl,0,0,7);g.fill();
+  g.fillStyle='#e8957a';g.beginPath();g.arc(0,hy+0.02,0.03,0,7);g.fill();
+  g.fillStyle=L.hair;g.beginPath();g.ellipse(-0.045,hy+0.06,0.05,0.022,0.25,0,7);g.ellipse(0.045,hy+0.06,0.05,0.022,-0.25,0,7);g.fill();
+  if(L.glasses){g.strokeStyle='#2a2a2a';g.lineWidth=0.012;g.fillStyle=L.glasses===2?'#111c':'#bfe8ff44';
+    for(const d of[-1,1]){g.beginPath();g.arc(d*0.05,hy-0.03,0.038,0,7);g.fill();g.stroke()}
+    g.beginPath();g.moveTo(-0.012,hy-0.03);g.lineTo(0.012,hy-0.03);g.stroke()}
+  hat(0,hy-0.04,0.15,L.hat,suit,trim,true);
+  g.restore();ctx=prev;
 }
 // burglar in black, seen from behind, running after the sleigh
 function thief(x,y,k,t,ph){
@@ -397,7 +574,7 @@ function drawThieves(t){
   return [-1,1].map(s=>({z:z+(s>0?0.25:0),d:()=>{const [x,y,k]=P(S.px*0.85+s*0.6,0,z+(s>0?0.25:0));thief(x,y,k,t,s*1.7)}}));
 }
 function drawObj(o,t){
-  const [x,y,k]=P(o.lane*LANE,o.t==='gift'?o.y:0,o.z);
+  const [x,y,k]=P(o.t==='gift'?o.x:o.lane*LANE,o.t==='gift'?o.y:0,o.z);
   if(o.t==='tree'){pine(x,y,k,1.15,true)}
   else if(o.t==='snowman')snowman(x,y,k);
   else if(o.t==='garland')garland(o,x,y,k,t);
@@ -409,7 +586,7 @@ function render(t){
   sky(t);ground();
   const list=[...S.side.map(s=>({z:s.z,d:()=>{const [x,y,k]=P(s.x,0,s.z);s.kind==='house'?house(s,x,y,k):pine(x,y,k,s.h*1.3)}})),
     ...S.objs.map(o=>({z:o.z,d:()=>drawObj(o,t)})),{z:PZ+0.01,d:()=>sleigh(t)},
-    ...S.parts.map(p=>({z:p.z,d:()=>{const [x,y,k]=P(p.x,p.y,Math.max(1,p.z));ctx.globalAlpha=p.t/0.6;ctx.fillStyle=p.c;ctx.fillRect(x,y,0.06*k,0.06*k);ctx.globalAlpha=1}})),...(drawThieves(t)||[])];
+    ...S.parts.map(p=>({z:p.z,d:()=>{const [x,y,k]=P(p.x,p.y,Math.max(1,p.z));ctx.globalAlpha=Math.min(1,p.t/0.6);ctx.fillStyle=p.c;if(p.sz){ctx.beginPath();ctx.arc(x,y,p.sz*k*0.5,0,7);ctx.fill()}else ctx.fillRect(x,y,0.06*k,0.06*k);ctx.globalAlpha=1}})),...(drawThieves(t)||[])];
   list.sort((a,b)=>b.z-a.z).forEach(o=>o.d());
   // fog near horizon
   const fg=ctx.createLinearGradient(0,HOR-30,0,HOR+60);fg.addColorStop(0,'#c9d8f200');fg.addColorStop(0.5,'#c9d8f266');fg.addColorStop(1,'#c9d8f200');
@@ -424,14 +601,78 @@ function render(t){
   ctx.globalAlpha=1;
 }
 
+// ---------- shop UI ----------
+const TABS=[['upg','Vylepšení'],['skin','Skiny'],['aura','Aury'],['look','Vlastní Santa']];
+let tab='upg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function buyBtn(cost,act,id){
+  const can=SAVE.wallet>=cost;
+  return `<button data-a="${act}" data-id="${id}" ${can?'':'disabled'}>Koupit · ${cost} 🎁</button>`;
+}
+function renderShop(){
+  $('wallet').textContent=SAVE.wallet;
+  $('tabs').innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${tab===id}">${n}</button>`).join('');
+  let h='';
+  if(tab==='upg'){
+    h='<div class="items">'+UPG.map(u=>{const l=lvl(u.id),max=u.cost.length;
+      return `<div class="it${l?' on':''}"><h3>${u.name}</h3><div class="pips">${u.cost.map((_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div><p>${u.desc}</p>
+      ${l>=max?'<button class="own" disabled>Maximum</button>':buyBtn(u.cost[l],'upg',u.id)}</div>`}).join('')+'</div>';
+  }else if(tab==='skin'||tab==='aura'){
+    const list=tab==='skin'?SKINS:AURAS,owned=tab==='skin'?SAVE.skins:SAVE.auras,cur=tab==='skin'?SAVE.skin:SAVE.aura;
+    h='<div class="items">'+list.map(s=>{
+      const sw=s.rainbow?'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)':tab==='skin'?(s.id==='custom'?SAVE.look.suit:s.suit):(s.c[0]||'transparent');
+      const has=owned.includes(s.id),on=cur===s.id;
+      return `<div class="it${on?' on':''}"><h3><span class="sw" style="background:${sw}"></span>${s.name}</h3>
+      <p>${s.desc||(s.cost?'Speciální':'Zdarma')}</p>
+      ${on?'<button class="own" disabled>Nasazeno</button>':has?`<button class="own" data-a="eq-${tab}" data-id="${s.id}">Nasadit</button>`:buyBtn(s.cost,'buy-'+tab,s.id)}</div>`}).join('')+'</div>';
+  }else{
+    const L=SAVE.look,col=(k)=>`<div class="opts">${LOOKOPT[k].map(c=>`<button class="c${L[k]===c?' sel':''}" style="background:${c}" data-a="look" data-k="${k}" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>`,
+      txt=(k)=>`<div class="opts">${LOOKOPT[k].map(([v,n])=>`<button class="${L[k]===v?'sel':''}" data-a="look" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+    h=`<div class="cust">
+      <p style="margin:0;color:#b8c4e6;font-size:14px">Všechno tady je zdarma. Barva obleku platí se skinem „Vlastní“.</p>
+      <div class="row"><span>Barva obleku</span>${col('suit')}</div>
+      <div class="row"><span>Barva pleti</span>${col('skin')}</div>
+      <div class="row"><span>Vlasy a vousy</span>${col('hair')}</div>
+      <div class="row"><span>Postava – jak je Santa tlustý</span><input type="range" id="belly" min="0.75" max="1.45" step="0.05" value="${L.belly}" aria-label="Tloušťka"></div>
+      <div class="row"><span>Pokrývka hlavy</span>${txt('hat')}</div>
+      <div class="row"><span>Vousy</span>${txt('beard')}</div>
+      <div class="row"><span>Brýle</span>${txt('glasses')}</div>
+    </div>`;
+  }
+  $('panel').innerHTML=h;
+  const b=$('belly');if(b)b.oninput=()=>{SAVE.look.belly=+b.value;store()};
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderShop()}});
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='upg'){const u=UPG.find(x=>x.id===id),c=u.cost[lvl(id)];if(SAVE.wallet<c)return;SAVE.wallet-=c;SAVE.upg[id]=lvl(id)+1;cha()}
+  else if(a==='buy-skin'||a==='buy-aura'){const sk=a==='buy-skin',it=(sk?SKINS:AURAS).find(x=>x.id===id);if(SAVE.wallet<it.cost)return;
+    SAVE.wallet-=it.cost;(sk?SAVE.skins:SAVE.auras).push(id);sk?SAVE.skin=id:SAVE.aura=id;cha()}
+  else if(a==='eq-skin')SAVE.skin=id;
+  else if(a==='eq-aura')SAVE.aura=id;
+  else if(a==='look'){const k=b.dataset.k,v=b.dataset.v;SAVE.look[k]=k==='glasses'?+v:v;if(k==='suit'&&SAVE.skin!=='custom'&&SKINS.find(s=>s.id===SAVE.skin)?.cost===0)SAVE.skin='custom'}
+  store();renderShop();
+});
+function cha(){beep(988,0.1,'triangle',0.07);setTimeout(()=>beep(1319,0.15,'triangle',0.07),90)}
+const pv=$('pv'),pg=pv.getContext('2d');
+function drawPreview(t){
+  const w=pv.clientWidth,h=pv.clientHeight;if(!w)return;
+  if(pv.width!==Math.round(w*DPR)){pv.width=Math.round(w*DPR);pv.height=Math.round(h*DPR)}
+  pg.setTransform(DPR,0,0,DPR,0,0);pg.clearRect(0,0,w,h);
+  pg.fillStyle='#ffffff18';pg.beginPath();pg.ellipse(w/2,h*0.93,w*0.3,h*0.04,0,0,7);pg.fill();
+  santaFront(pg,w/2,h*0.93,Math.min(w*0.7,h*0.66),t);
+}
+
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+  if(!$('menu').hidden)drawPreview(now/1000);
   if(running)update(dt);
   else if(!S.dead){S.dist+=8*dt;for(const s of S.side){s.z-=8*dt}S.side=S.side.filter(s=>s.z>0.8);if(S.side.length<10)addSide(FAR)}
   render(now/1000);
   requestAnimationFrame(loop);
 }
-newGame();requestAnimationFrame(loop);
+newGame();renderShop();requestAnimationFrame(loop);
 $('go').focus();
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
