@@ -65,7 +65,7 @@ a{color:var(--gold)}
   <div class="card">
     <h1>Santa Fight</h1>
     <p class="sub">Vánoce jsou v ohrožení. Santa vytahuje cukrovou hůl a jde si to vyřídit osobně.</p>
-    <div class="keys"><span><b>← →</b> chůze (couvání = blok)</span><span><b>↑</b> skok</span><span><b>↓</b> blok</span><span><b>J</b> úder holí</span><span><b>K</b> kop</span><span><b>L</b> sněhová koule</span></div>
+    <div class="keys"><span><b>A D</b> chůze (couvání = blok)</span><span><b>W</b> skok</span><span><b>S</b> blok</span></div>
     <div class="ladder" id="ladder"></div>
     <a class="back" href="../index.html">← Zpět do menu her</a>
   </div>
@@ -158,7 +158,8 @@ function msg(big,small=''){
 
 // ---------- input ----------
 const held={left:0,right:0,jump:0,block:0};
-const KMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',ArrowDown:'block',KeyS:'block',KeyJ:'punch',KeyK:'kick',KeyL:'magic',KeyZ:'punch',KeyX:'kick',KeyC:'magic'};
+// WASD = movement, arrows = combat (J/K/L as a fallback)
+const KMAP={KeyA:'left',KeyD:'right',KeyW:'jump',Space:'jump',KeyS:'block',ArrowLeft:'punch',ArrowRight:'kick',ArrowUp:'magic',ArrowDown:'block',KeyJ:'punch',KeyK:'kick',KeyL:'magic'};
 function press(k,down){
   if(k==='punch'||k==='kick'||k==='magic'){if(down&&F[0]){F[0].queue=k;F[0].qT=.25}return}
   held[k]=down?1:0;
@@ -492,7 +493,7 @@ function hud(){
   const f=F[0];if(f){const x=16,y=90,r=14,cd=f.cd/3.2;
     ctx.fillStyle='#000a';ctx.beginPath();ctx.arc(x+r,y+r,r+3,0,7);ctx.fill();
     ctx.fillStyle=cd>0?'#ffffff40':'#e8f6ff';ctx.beginPath();ctx.moveTo(x+r,y+r);ctx.arc(x+r,y+r,r,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-cd));ctx.fill();
-    ctx.font='800 13px Nunito, sans-serif';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText(touch?'Koule':'Koule (L)',x+2*r+8,y+r+5)}
+    ctx.font='800 13px Nunito, sans-serif';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText(touch?'Koule':'Koule (↑)',x+2*r+8,y+r+5)}
   ctx.textAlign='center';ctx.font='400 22px Bangers, Impact, sans-serif';ctx.fillStyle='#fff';ctx.fillText(`Kolo ${G.round}`,W/2,40);
 }
 function render(t){
