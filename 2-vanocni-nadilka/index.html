@@ -200,14 +200,16 @@ function spawn(z){
   const lv=Math.min(1,S.dist/4000);
   const nObs=Math.random()<0.35+lv*0.4?2:1;
   const types=['tree','snowman','garland'];
+  let firstT='';
   for(let i=0;i<nObs;i++){
-    let t=types[Math.floor(Math.random()*3)];
+    const t=types[Math.floor(Math.random()*3)];
+    if(i===0)firstT=t;
     S.objs.push({t,lane:lanes[i],z});
   }
   // make sure one lane passable without tricks
   const free=lanes[nObs];
   if(Math.random()<0.8){
-    const arc=Math.random()<0.25;
+    const arc=firstT==='snowman'&&Math.random()<0.5;
     for(let j=0;j<5;j++)S.objs.push({t:'gift',x:(arc?lanes[0]:free)*LANE,lane:arc?lanes[0]:free,z:z+(arc?-3+j*1.5:2+j*2.2),y:arc?0.5+Math.sin(j/4*Math.PI)*1.3:0.45,c:j%3});
   }
 }
@@ -679,8 +681,8 @@ function render(t){
   ctx.save();
   if(S.shake>0)ctx.translate((Math.random()-0.5)*S.shake*30,(Math.random()-0.5)*S.shake*30);
   sky(t);ground();
-  const list=[...S.side.map(s=>({z:s.z,d:()=>{const [x,y,k]=P(s.x,0,s.z);s.kind==='house'?house(s,x,y,k):pine(x,y,k,s.h*1.3)}})),
-    ...S.objs.map(o=>({z:o.z,d:()=>drawObj(o,t)})),{z:PZ+0.01,d:()=>sleigh(t)},
+  const list=[...S.side.filter(s=>s.z>1.6).map(s=>({z:s.z,d:()=>{const [x,y,k]=P(s.x,0,s.z);s.kind==='house'?house(s,x,y,k):pine(x,y,k,s.h*1.3)}})),
+    ...S.objs.filter(o=>o.z>PZ-1.2).map(o=>({z:o.z,d:()=>drawObj(o,t)})),{z:PZ+0.01,d:()=>sleigh(t)},
     ...S.parts.map(p=>({z:p.z,d:()=>{const [x,y,k]=P(p.x,p.y,Math.max(1,p.z));ctx.globalAlpha=Math.min(1,p.t/0.6);ctx.fillStyle=p.c;if(p.sz){ctx.beginPath();ctx.arc(x,y,p.sz*k*0.5,0,7);ctx.fill()}else ctx.fillRect(x,y,0.06*k,0.06*k);ctx.globalAlpha=1}})),...(drawThieves(t)||[])];
   list.sort((a,b)=>b.z-a.z).forEach(o=>o.d());
   // fog near horizon
