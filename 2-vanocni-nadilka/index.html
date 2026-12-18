@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vánoční nadílka</title>
-<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky, a když tě chytí, přijde strašidelná scéna. Při každém skoku Santa utrousí vtipnou hlášku. Před jízdou i po ní je obchod, kde za dárky kupuješ vylepšení, skiny a aury a zdarma si upravíš vlastního Santu. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
+<meta name="claude:search" content="Vánoční nadílka je nekonečná běhací hra, ve které řídíš Santovy saně se soby po zasněžené noční cestě. Přepínáš mezi třemi pruhy, skáčeš přes sněhuláky, podjíždíš světelné řetězy, uhýbáš stromkům a sbíráš dárky. Pronásledují tě zloději v černém, kteří ti po zakopnutí kradou dárky, a když tě chytí, přijde strašidelná scéna. Při každém skoku Santa utrousí sarkastickou hlášku a hraje rocková verze koledy Jingle Bells. Před jízdou i po ní je obchod, kde za dárky kupuješ vylepšení, skiny a aury a zdarma si upravíš vlastního Santu. Hra má noční zimní scénu s měsícem, polární září, padajícím sněhem a osvětlenými chaloupkami. Ovládá se šipkami nebo přejetím prstem, podobně jako endless runner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +15,8 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh}
 .hud{position:fixed;inset:12px 12px auto 12px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font-weight:800;font-size:18px;text-shadow:0 2px 6px #0008}
 .hud div{background:#0b1733aa;border:2px solid #ffffff30;border-radius:14px;padding:6px 14px}
 .hud b{color:var(--gold)}
+.mbtn{pointer-events:auto;font:800 14px Nunito,sans-serif;min-height:40px;padding:6px 14px;margin:0;background:#0b1733cc;border:2px solid #ffffff30;box-shadow:none;border-radius:14px}
+.mbtn[aria-pressed=false]{opacity:.6}
 .ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,#0b173399,#050b1ddd)}
 .ov[hidden]{display:none}
 .card{max-width:460px;width:100%;text-align:center;background:#102454ee;border:3px solid var(--gold);border-radius:24px;padding:28px 24px;box-shadow:0 20px 60px #000a}
@@ -77,7 +79,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hud" id="hud" hidden><div>🎁 <b id="gifts">0</b></div><div>Skóre <b id="score">0</b></div></div>
+<div class="hud" id="hud" hidden><div>🎁 <b id="gifts">0</b></div><button id="mus" class="mbtn" aria-pressed="true">♫ Hudba: zap</button><div>Skóre <b id="score">0</b></div></div>
 <div class="toast" id="toast"></div>
 <div class="quip" id="quip"></div>
 
@@ -106,7 +108,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
     </div>
     <div class="bottom">
       <a href="../">← Zpět do menu her</a>
-      <span style="color:#8fa0c8;font-size:13px">Enter = jet</span>
+      <span style="color:#8fa0c8;font-size:13px">Enter = jet · M = hudba</span>
     </div>
   </div>
 </div>
@@ -221,6 +223,7 @@ function act(a){
 addEventListener('keydown',e=>{
   const m={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D'}[e.code];
   if(m&&running){e.preventDefault();act(m)}
+  if(e.code==='KeyM'&&!/^(INPUT)$/.test(document.activeElement?.tagName)){musicToggle()}
   if(e.code==='Enter'&&!running&&!$('menu').hidden&&!/^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName)){e.preventDefault();start()}
 });
 let tx=0,ty=0,tt=0;
@@ -239,14 +242,84 @@ function beep(f,d,type='sine',v=0.08){
   g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);
   o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}
 }
+// ---------- music: rock version of "Jingle Bells" (public domain), synthesized live ----------
+const MUS={on:true,timer:null,step:0,next:0,bus:null};
+try{MUS.on=localStorage.getItem('nadilka-music')!=='0'}catch(e){}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const G=43,C=48,D=50;
+// melody in 16th-note steps: [midi, length]; 0 = rest
+const MEL=[
+ [[71,2],[71,2],[71,4],[71,2],[71,2],[71,4]],
+ [[71,2],[74,2],[67,3],[69,1],[71,8]],
+ [[72,2],[72,2],[72,3],[72,1],[72,2],[71,2],[71,2],[71,1],[71,1]],
+ [[71,2],[69,2],[69,2],[71,2],[69,4],[74,4]],
+ [[71,2],[71,2],[71,4],[71,2],[71,2],[71,4]],
+ [[71,2],[74,2],[67,3],[69,1],[71,8]],
+ [[72,2],[72,2],[72,3],[72,1],[72,2],[71,2],[71,2],[71,1],[71,1]],
+ [[74,2],[74,2],[72,2],[69,2],[67,8]],
+];
+const CH=[G,G,C,D,G,G,C,D];
+// original riff for the instrumental half
+const RIFF=[55,55,62,55,65,55,64,62,55,55,62,55,67,66,64,62];
+function distCurve(){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/n*2-1;c[i]=Math.tanh(x*6)}return c}
+let NOISE=null;
+function musicBus(){
+  if(MUS.bus)return MUS.bus;
+  const comp=AC.createDynamicsCompressor(),out=AC.createGain();out.gain.value=0.32;comp.connect(out).connect(AC.destination);
+  const ws=AC.createWaveShaper();ws.curve=distCurve();ws.oversample='2x';
+  const gtr=AC.createGain();gtr.gain.value=0.18;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+  gtr.connect(ws).connect(lp).connect(comp);
+  const n=AC.sampleRate,b=AC.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NOISE=b;
+  return MUS.bus={comp,gtr};
+}
+function tone(dest,type,f,t,dur,vol,glide){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(dest);o.start(t);o.stop(t+dur+0.02);
+}
+function noise(dest,t,dur,vol,ftype,freq){
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NOISE;f.type=ftype;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f).connect(g).connect(dest);s.start(t,Math.random()*0.5);s.stop(t+dur+0.02);
+}
+function playStep(i,t,len){
+  const {comp,gtr}=MUS.bus,s=i%16,bar=Math.floor(i/16)%16,sec=bar<8?0:1,b8=bar%8,root=CH[b8];
+  // drums
+  if(s===0||s===8||s===10)tone(comp,'sine',150,t,0.25,0.9,40);
+  if(s===4||s===12){noise(comp,t,0.18,0.5,'highpass',1200);tone(comp,'triangle',190,t,0.08,0.3)}
+  if(s%2===0)noise(comp,t,0.04,s%4===2?0.16:0.09,'highpass',8000);
+  if(sec===1&&s===14)noise(comp,t,0.12,0.4,'highpass',1500);
+  // sleigh bells on every quarter
+  if(s%4===0)for(let k=0;k<3;k++)noise(comp,t+k*0.018,0.06,0.07,'bandpass',9000+k*900);
+  // bass: 8th notes on the root
+  if(s%2===0)tone(comp,'sawtooth',mf(root-12+(s===14&&sec?7:0)),t,len*1.8,0.22);
+  // rhythm guitar: palm-muted power chords, open on the 1
+  if(s%2===0){const d=s===0?len*7:len*1.4,v=s===0?0.6:0.35;for(const iv of[0,7,12])tone(gtr,'sawtooth',mf(root+12+iv),t,d,v)}
+  // lead: melody in the first half, riff in the second
+  if(sec===0){let p=0;for(const [m,l] of MEL[b8]){if(p===s&&m){tone(comp,'square',mf(m),t,len*l*0.95,0.09);tone(comp,'sawtooth',mf(m+12),t,len*l*0.9,0.03)}p+=l}}
+  else{const m=RIFF[s]+(root-G);tone(gtr,'sawtooth',mf(m+12),t,len*0.9,0.28)}
+}
+function musicStart(){
+  if(!AC||!MUS.on||MUS.timer)return;musicBus();
+  MUS.step=0;MUS.next=AC.currentTime+0.08;
+  MUS.timer=setInterval(()=>{
+    const bpm=160+Math.max(0,(S?.speed||15)-15)*1.2,len=60/bpm/4;
+    if(MUS.next<AC.currentTime-0.1)MUS.next=AC.currentTime+0.05;
+    while(MUS.next<AC.currentTime+0.15){playStep(MUS.step,MUS.next,len);MUS.next+=len;MUS.step++}
+  },25);
+}
+function musicStop(){clearInterval(MUS.timer);MUS.timer=null}
+function musicToggle(){
+  MUS.on=!MUS.on;try{localStorage.setItem('nadilka-music',MUS.on?'1':'0')}catch(e){}
+  if(MUS.on&&running&&!S.dead)musicStart();else musicStop();
+  for(const id of['mus','mus2']){const b=$(id);if(b){b.textContent=MUS.on?'♫ Hudba: zap':'♫ Hudba: vyp';b.setAttribute('aria-pressed',MUS.on)}}
+}
 function jingle(){[784,784,784,0,784,784,784,0,784,988,659,698,784].forEach((f,i)=>f&&setTimeout(()=>beep(f,0.18,'triangle',0.06),i*130))}
 
 // ---------- flow ----------
 function start(){
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
-  newGame();running=true;$('menu').hidden=true;$('hud').hidden=false;jingle();
+  newGame();running=true;$('menu').hidden=true;$('hud').hidden=false;if(MUS.on)musicStart();else jingle();
 }
-$('go').onclick=start;
+$('go').onclick=start;$('mus').onclick=e=>{musicToggle();e.currentTarget.blur()};$('mus2').onclick=musicToggle;
 const QUIPS=['Jo, skáču. Za tuhle výplatu fakt skáču.','Moje kolena právě podala výpověď.','Sakra, to cukroví bylo navíc.',
   'Kdo sakra staví sněhuláky doprostřed silnice?','Wow. Skok. Dejte mi medaili, vy lemry.','Sobi, jestli mi ujedete, jdete na guláš.',
   'Do háje, zase mi lupnulo v zádech.','Paní Santová říkala „jeď opatrně“. Ha.','Prdel mám zmrzlou, ale styl mám.',
@@ -266,7 +339,7 @@ function quip(){
 }
 function toast(txt){const t=$('toast');t.textContent=txt;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1300)}
 function gameOver(){
-  S.dead=true;S.shake=0.5;S.scare=0;$('quip').classList.remove('show');
+  S.dead=true;S.shake=0.5;S.scare=0;musicStop();$('quip').classList.remove('show');
   if(S.caught)scream();else beep(140,0.5,'sawtooth',0.12);
   const sc=score();
   if(sc>best){best=sc;try{localStorage.setItem('nadilka-best',best)}catch(e){}}
@@ -748,6 +821,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 newGame();renderShop();requestAnimationFrame(loop);
+if(!MUS.on){MUS.on=true;musicToggle()}
 $('go').focus();
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
