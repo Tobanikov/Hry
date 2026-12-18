@@ -27,12 +27,11 @@ button{font:800 20px Nunito,sans-serif;color:#fff;background:var(--red);border:0
 button:active{transform:translateY(3px);box-shadow:0 3px 0 #8c1325}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1.1}
-.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);font:700 34px "Mountains of Christmas",cursive;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s}
-.quip{position:fixed;left:50%;bottom:60%;transform:translateX(-50%);background:#fff;color:#0b1733;font-weight:800;font-size:clamp(15px,2.4vw,21px);padding:8px 16px;border-radius:18px;width:max-content;max-width:min(92vw,460px);text-align:center;pointer-events:none;opacity:0;box-shadow:0 6px 18px #0006}
-.quip::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
-.quip.show{animation:quip 2.4s ease-out forwards}
-@keyframes quip{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}8%{opacity:1;transform:translate(-50%,0) scale(1.08)}14%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
-/* menu + shop */
+.toast{position:fixed;left:50%;top:112px;transform:translateX(-50%);white-space:nowrap;font:700 28px "Mountains of Christmas",cursive;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s}
+.quip{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0b1733cc;color:#fff;font-weight:700;font-size:15px;line-height:1.35;padding:6px 14px;border-radius:12px;border:1px solid #ffffff30;width:max-content;max-width:min(92vw,520px);text-align:center;pointer-events:none;opacity:0}
+.quip b{color:var(--gold);margin-right:6px}
+.quip.show{animation:quip 2.6s ease-out forwards}
+@keyframes quip{0%{opacity:0;transform:translate(-50%,-8px)}8%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}/* menu + shop */
 #menu{overflow:auto;touch-action:pan-y;align-items:start;padding:16px 12px}
 #menu .card{max-width:940px;text-align:left;padding:20px;margin:auto}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
@@ -263,7 +262,7 @@ const MILE=['Rychleji, ty lenochu!','Ho ho ho, už to jde!','Nečekaně, něco u
 let lastQ=-1;
 function quip(){
   let i;do i=Math.floor(Math.random()*QUIPS.length);while(i===lastQ);lastQ=i;
-  const q=$('quip');q.textContent=QUIPS[i];q.classList.remove('show');void q.offsetWidth;q.classList.add('show');
+  const q=$('quip');q.innerHTML='<b>Santa:</b>';q.append(QUIPS[i]);q.classList.remove('show');void q.offsetWidth;q.classList.add('show');
 }
 function toast(txt){const t=$('toast');t.textContent=txt;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1300)}
 function gameOver(){
