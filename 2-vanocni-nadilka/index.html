@@ -28,10 +28,10 @@ button:active{transform:translateY(3px);box-shadow:0 3px 0 #8c1325}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1.1}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);font:700 34px "Mountains of Christmas",cursive;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s}
-.quip{position:fixed;left:50%;bottom:60%;transform:translateX(-50%);background:#fff;color:#0b1733;font-weight:800;font-size:clamp(16px,2.6vw,22px);padding:8px 16px;border-radius:18px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 6px 18px #0006}
+.quip{position:fixed;left:50%;bottom:60%;transform:translateX(-50%);background:#fff;color:#0b1733;font-weight:800;font-size:clamp(15px,2.4vw,21px);padding:8px 16px;border-radius:18px;width:max-content;max-width:min(92vw,460px);text-align:center;pointer-events:none;opacity:0;box-shadow:0 6px 18px #0006}
 .quip::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
-.quip.show{animation:quip 1.6s ease-out forwards}
-@keyframes quip{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+.quip.show{animation:quip 2.4s ease-out forwards}
+@keyframes quip{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}8%{opacity:1;transform:translate(-50%,0) scale(1.08)}14%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 /* menu + shop */
 #menu{overflow:auto;touch-action:pan-y;align-items:start;padding:16px 12px}
 #menu .card{max-width:940px;text-align:left;padding:20px;margin:auto}
@@ -248,10 +248,18 @@ function start(){
   newGame();running=true;$('menu').hidden=true;$('hud').hidden=false;jingle();
 }
 $('go').onclick=start;
-const QUIPS=['Hop a je to!','Ho ho HOP!','Sobi, pevně držet!','Létám líp než letadlo!','Wííííí!','Sněhuláku, promiň!',
-  'Moje kolena tohle nesnáší!','Pozor, Santa letí!','Kdo nehopsá, není Santa!','Výš než komín!','Ještě že jsem vynechal pátou vánočku!',
-  'Elfové, koukáte?','Olympijský skok na saních!','Bříško, drž!','Tohle si natočte!','Jingle bells, jingle HOP!','Cukroví zůstává v pytli!',
-  'Zloději, chytejte vzduch!','Paní Santová se nesmí dozvědět!','Na tohle mám řidičák?','Brzdy? Jaký brzdy?','Ještě jednou a dám si svařák!'];
+const QUIPS=['Jo, skáču. Za tuhle výplatu fakt skáču.','Moje kolena právě podala výpověď.','Sakra, to cukroví bylo navíc.',
+  'Kdo sakra staví sněhuláky doprostřed silnice?','Wow. Skok. Dejte mi medaili, vy lemry.','Sobi, jestli mi ujedete, jdete na guláš.',
+  'Do háje, zase mi lupnulo v zádech.','Paní Santová říkala „jeď opatrně“. Ha.','Prdel mám zmrzlou, ale styl mám.',
+  'Brzdy? Elfové je prodali na bazaru.','Tohle neplatí ani pojišťovna.','Kruci, rozlil jsem si svařák.',
+  'Další rok a jdu dělat Mikuláše. Ten aspoň chodí pěšky.','Rozvážet dárky v 300 letech? Paráda, fakt.',
+  'Zloději, polibte mi sáně!','Kdo vymyslel nadílku za jednu noc, ten ať jede sám.','Hop! A zase o kilo míň. Kecám.',
+  'Na Štědrý den bych mohl sedět u kapra. Ale ne.','Tohle je fakt lepší než sedět doma s tchyní.','Ty vole, to bylo o chlup!',
+  'Jestli spadnu, je to vina sobů. Vždycky.','Jo, jasně, zase já. Kdo jinej.','Vánoční kouzlo, prdlajs. Je to dřina.',
+  'Elfové mají odbory. Já mám jen saně.','Krásný Vánoce, vy zloději zasraný!'];
+const OOPS=['Zloději tě dohánějí!','Au! To byla ostuda.','No to se ti fakt povedlo.','Bravo, ty jedno nemehlo!','Sněhulák 1 : Santa 0',
+  'Kurňa, kde jsou ty dárky?!'];
+const MILE=['Rychleji, ty lenochu!','Ho ho ho, už to jde!','Nečekaně, něco umíš.','Elfové jsou v šoku.','Tohle nikdo nečekal.'];
 let lastQ=-1;
 function quip(){
   let i;do i=Math.floor(Math.random()*QUIPS.length);while(i===lastQ);lastQ=i;
@@ -320,13 +328,13 @@ function update(dt){
   for(const p of S.parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=6*dt;p.z-=p.back?dt*4:dz*0.6}
   S.parts=S.parts.filter(p=>p.t>0);
   const sc=score();
-  if(sc>=S.milestone){toast(S.milestone>=2000?'Ho ho ho!':'Rychleji!');S.milestone*=2;beep(660,0.15,'square',0.04)}
+  if(sc>=S.milestone){toast(MILE[Math.floor(Math.random()*MILE.length)]);S.milestone*=2;beep(660,0.15,'square',0.04)}
   $('score').textContent=sc;$('gifts').textContent=S.gifts;
 }
 function stumble(){
   S.chase=1;S.stealT=1.6;S.shake=0.25;
   beep(200,0.25,'square',0.08);beep(150,0.3,'sawtooth',0.05);
-  steal(5);toast('Zloději tě dohánějí!');
+  steal(5);toast(OOPS[Math.floor(Math.random()*OOPS.length)]);
 }
 function steal(n){
   const k=Math.min(n,S.gifts);if(!k)return;
