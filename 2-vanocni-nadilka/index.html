@@ -107,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
       </div>
     </div>
     <div class="bottom">
-      <a href="../">← Zpět do menu her</a>
+      <a href="../index.html">← Zpět do menu her</a>
       <span style="color:#8fa0c8;font-size:13px">Enter = jet · M = hudba</span>
     </div>
   </div>
@@ -816,10 +816,13 @@ function drawPreview(t){
 
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000||0);last=now;
-  if(!$('menu').hidden)drawPreview(now/1000);
-  if(running)update(dt);
-  else if(!S.dead){S.dist+=8*dt;for(const s of S.side){s.z-=8*dt}S.side=S.side.filter(s=>s.z>0.8);if(S.side.length<10)addSide(FAR)}
-  render(now/1000);
+  // one drawing error must not freeze the whole game
+  try{if(!$('menu').hidden)drawPreview(now/1000)}catch(err){console.error(err);ctx=cv.getContext('2d')}
+  try{
+    if(running)update(dt);
+    else if(!S.dead){S.dist+=8*dt;for(const s of S.side){s.z-=8*dt}S.side=S.side.filter(s=>s.z>0.8);if(S.side.length<10)addSide(FAR)}
+    render(now/1000);
+  }catch(err){console.error(err);ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0)}
   requestAnimationFrame(loop);
 }
 newGame();renderShop();requestAnimationFrame(loop);
