@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hry – vyber si</title>
+<title>Hry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -23,23 +23,24 @@ a.game:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
 .xmas span{color:#0b1733;text-shadow:none}
 .btn{display:inline-block;align-self:flex-start;margin-top:16px;padding:10px 26px;border-radius:999px;font-weight:800;background:#e53935}
 .xmas .btn{background:#d7263d}
-.icon{position:absolute;top:26px;left:24px;font:400 64px/1 Impact,sans-serif;color:#ffffff22}
+.num{position:absolute;top:18px;left:22px;font:400 72px/1 Impact,"Arial Black",sans-serif;color:#ffffff30}
 .flake{position:absolute;color:#fff;opacity:.8;font-size:14px;animation:fall linear infinite}
 @keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(320px)}}
 @media(prefers-reduced-motion:reduce){.flake{animation:none}a.game{transition:none}}
 </style>
 </head>
 <body>
-<h1>Vyber si hru</h1>
-<p class="sub">Na co máš dneska chuť?</p>
+<h1>Hry</h1>
+<p class="sub">Vyber si číslo hry – nebo zmáčkni 1 či 2 na klávesnici.</p>
 <div class="grid">
-  <a class="game ifo" href="ifo.html">
-    <div class="icon">?!</div>
+  <a class="game ifo" href="1-ifo/">
+    <div class="num">1</div>
     <h2>OSYC IFO NIGHT</h2>
     <span>Kvízový turnaj – týmy, otázky a velké finále.</span>
     <div class="btn">Hrát kvíz</div>
   </a>
-  <a class="game xmas" href="nadilka/" id="xmas">
+  <a class="game xmas" href="2-vanocni-nadilka/" id="xmas">
+    <div class="num">2</div>
     <h2>Vánoční nadílka</h2>
     <span>Řiď Santovy saně, uhýbej překážkám a sbírej dárky.</span>
     <div class="btn">Jedeme!</div>
@@ -48,6 +49,7 @@ a.game:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
 <script>
 {
 const x=document.getElementById('xmas');
+addEventListener('keydown',e=>{const g=document.querySelectorAll('a.game')[+e.key-1];if(g)location.href=g.getAttribute('href')});
 for(let i=0;i<18;i++){const f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.top=-Math.random()*40+'px';f.style.animationDuration=4+Math.random()*5+'s';f.style.animationDelay=-Math.random()*8+'s';f.style.fontSize=8+Math.random()*10+'px';x.prepend(f)}
 }
 </script>
